@@ -1,0 +1,9 @@
+{
+  "install": "bash scripts/setup-cloud.sh",
+  "terminals": [
+    {
+      "name": "Hugo Preview",
+      "command": "export PATH=\"$HOME/.local/bin:$PATH\" && hugo server -D --bind 127.0.0.1 --port 1313 --disableFastRender --renderToMemory"
+    }
+  ]
+}
