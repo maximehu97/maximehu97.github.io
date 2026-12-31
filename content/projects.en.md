@@ -20,9 +20,9 @@ Selected open-source projects and research repositories maintained under [@maxim
 
 A DeepSeek Harness (DSH) plugin suite available in both LAN and DingTalk editions:
 
-- Each participant runs an independent assistant agent that negotiates availability and resolves scheduling conflicts via A2A.
-- Supports meeting scheduling, weekend outings, group polls, `@` mentions, and multi-turn group negotiation.
+- **LAN Edition** (`dsh-meeting`): Decentralized personal assistants negotiate schedules, outings, and group tea orders over LAN A2A and mDNS — read the [dsh-meeting write-up](/en/posts/2026-10-20-dsh-meeting/).
+- **DingTalk Edition** (`dsh-meeting-dd`): Brings multi-agent conflict relaxation into real DingTalk direct messages via `dws` CLI with zero exposed ports — read the [dsh-meeting-DD write-up](/en/posts/2026-10-21-dsh-meeting-dd/).
 
 ### Awesome GUI Agent Safety
 
-A curated collection of papers, benchmarks, and open-source resources on GUI Agent safety.
+A curated literature index covering benchmarks, attacks, formal verification, and guardrails for GUI agents across Web, Mobile, and Desktop environments — read the [overview post](/en/posts/2025-12-17-awesome-gui-agent-safety/).
