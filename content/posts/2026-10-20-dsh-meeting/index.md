@@ -1,5 +1,5 @@
 +++
-title = "dsh-meeting：基于 A2A 的局域网多智能体冲突协商插件"
+title = "dsh-meeting：局域网多智能体协商"
 date = 2026-10-20T18:00:00+08:00
 description = "每人一个 DeepSeek Harness 个人助理，在局域网内通过 A2A 协议自动发现彼此并协商排会、约周末团建与投票点奶茶。"
 categories = ["项目", "Multi-Agent"]

@@ -25,4 +25,4 @@ A DeepSeek Harness (DSH) plugin suite available in both LAN and DingTalk edition
 
 ### Awesome GUI Agent Safety
 
-A curated literature index covering benchmarks, attacks, formal verification, and guardrails for GUI agents across Web, Mobile, and Desktop environments — read the [overview post](/en/posts/2025-12-17-awesome-gui-agent-safety/).
+A curated literature index covering benchmarks, attacks, formal verification, and guardrails for GUI agents across Web, Mobile, and Desktop environments.

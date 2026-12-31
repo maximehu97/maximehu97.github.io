@@ -1,25 +1,25 @@
 +++
-title = "Practical tmux Tips and High-Efficiency Workflows"
-date = 2026-12-31T22:00:00+08:00
-description = "A hands-on guide to tmux: mastering the Session/Window/Pane mental model, essential shortcuts, SSH session persistence, a ready-to-use ~/.tmux.conf, and TPM plugins."
+title = "My tmux Setup and Everyday Habits"
+date = 2026-12-31T20:00:00+08:00
+description = "Personal notes on the tmux shortcuts, SSH workflow habits, zero-dependency ~/.tmux.conf, and TPM plugins I rely on every day on remote servers."
 categories = ["Terminal", "Linux"]
 tags = ["Linux", "Tooling"]
 images = ['cover.webp']
 +++
 
-> [!TIP] Overview
+> [!NOTE] Context
 >
-> If you regularly work over SSH on remote Linux servers—running training jobs, compiling projects, or monitoring services—**tmux** is one of the highest-leverage terminal tools you can learn. It keeps processes alive across network drops, lets you tile panes cleanly inside a single window, and lets you reattach from any device. Here is a practical, copy-paste-ready guide to making tmux feel effortless.
+> Working over SSH on remote Linux boxes every day, **tmux** is one of the few tools I genuinely cannot live without. Whenever I spin up a new machine I end up hunting down the same handful of settings and shortcuts, so I finally wrote down my everyday habits and `~/.tmux.conf` in one place.
 
 {{< repo url="https://github.com/tmux/tmux" >}}
 
-## 1. Mental Model: Server, Sessions, Windows, and Panes
+## The Three-Layer Mental Model
 
-tmux runs as a persistent background server that hosts a three-level hierarchy:
+When I first picked up tmux, the keybindings felt cryptic until the **Client–Server** hierarchy clicked:
 
-- **Session**: An isolated workspace (e.g., `train`, `dev`, `ops`) that survives SSH disconnects.
-- **Window**: A tab inside a session, indexed in the status bar.
-- **Pane**: A horizontal or vertical split inside a window—ideal for running code alongside `htop` or `nvidia-smi`.
+- **Session**: An isolated workspace—I usually name mine `train`, `dev`, or `eval`. Everything runs under the background `tmux server`, so training runs keep going even when SSH drops or I close my laptop.
+- **Window**: A tab inside a session, numbered along the status bar.
+- **Pane**: A split inside a window. My default setup is code or training logs on the left, `nvidia-smi` or `htop` on the right.
 
 ```pele
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
   W1 --> P2["Pane 2 (nvidia-smi)"]
 ```
 
-## 2. Installation & Session Basics
+## Installation & Everyday Session Commands
 
 {{< tabs label="Install tmux" >}}
 {{< tab title="Ubuntu / Debian" >}}
@@ -60,83 +60,85 @@ sudo pacman -S tmux
 {{< /tab >}}
 {{< /tabs >}}
 
+Outside tmux, these five commands cover almost everything I type:
+
 ```bash {title="tmux-session-basics.sh"}
-# Create a named session
+# Always name sessions—numbered ones (0, 1, 2) become unrecognizable within a day
 tmux new -s work
 
-# List active sessions
+# List running sessions
 tmux ls
 
 # Reattach to an existing session
 tmux a -t work
 
-# Attach if it exists, otherwise create it (best daily default)
+# Attach if it exists, otherwise create it—my daily go-to
 tmux new -As work
 
-# Kill a session
+# Kill a finished session
 tmux kill-session -t work
 ```
 
-## 3. Essential Shortcuts
+## The Shortcuts I Actually Remember
 
-Inside tmux, shortcuts begin with the **Prefix** key—{{< kbd "Ctrl+B" >}} by default—followed by a command key.
+Inside tmux, commands start with the **Prefix** key—{{< kbd "Ctrl+B" >}} by default—followed by a single key. In practice, these cover ~90% of my day:
 
-| Scope | Key (after Prefix) | Action |
+| Scope | Key (after Prefix) | What I use it for |
 | :--- | :--- | :--- |
-| **Session** | {{< kbd "d" >}} | Detach cleanly while keeping tasks running |
-| **Session** | {{< kbd "s" >}} / {{< kbd "$" >}} | Interactive session switcher / rename session |
-| **Window** | {{< kbd "c" >}} / {{< kbd "," >}} | Create new window / rename current window |
-| **Window** | {{< kbd "n" >}} / {{< kbd "p" >}} / {{< kbd "0" >}}–{{< kbd "9" >}} | Switch to next, previous, or numbered window |
+| **Session** | {{< kbd "d" >}} | Detach cleanly while jobs stay alive in the background |
+| **Session** | {{< kbd "s" >}} / {{< kbd "$" >}} | Interactive session picker / rename session |
+| **Window** | {{< kbd "c" >}} / {{< kbd "," >}} | New window / rename current window |
+| **Window** | {{< kbd "n" >}} / {{< kbd "p" >}} / {{< kbd "0" >}}–{{< kbd "9" >}} | Jump to next, previous, or numbered window |
 | **Window** | {{< kbd "w" >}} | Tree view of all sessions and windows with live preview |
-| **Pane** | {{< kbd "%" >}} / {{< kbd "\"" >}} | Split pane vertically (left/right) or horizontally (top/bottom) |
-| **Pane** | {{< kbd "z" >}} | Toggle full-screen **zoom** on the active pane |
-| **Pane** | {{< kbd "q" >}} / {{< kbd "Space" >}} | Show pane numbers to jump / cycle built-in layouts |
+| **Pane** | {{< kbd "%" >}} / {{< kbd "\"" >}} | Split left/right or top/bottom |
+| **Pane** | {{< kbd "z" >}} | Toggle full-screen **zoom** on the active pane (lifesaver for stack traces) |
+| **Pane** | {{< kbd "q" >}} / {{< kbd "Space" >}} | Flash pane numbers to jump / cycle layouts |
 | **Pane** | {{< kbd "!" >}} / {{< kbd "x" >}} | Break pane into its own window / close active pane |
 
-## 4. Six High-Leverage Workflows
+## Habits That Actually Save Time
 
-### 4.1 One-Liner SSH Auto-Attach
+### One-Command SSH + Auto-Attach
 
-Combine SSH with `tmux new -As` so reconnecting after a network drop returns you to the exact same terminal state:
+I alias SSH with `tmux new -As` so reconnecting after a flaky network drop puts me right back where I left off:
 
 ```bash
 ssh gpu-server -t "tmux new -As main"
 ```
 
-### 4.2 Scrollback Search & Copy Mode
+### Searching Logs in Copy Mode
 
-Press {{< kbd "Ctrl+B" >}} then {{< kbd "[" >}} to enter **Copy Mode**:
+Pressing {{< kbd "Ctrl+B" >}} then {{< kbd "[" >}} enters **Copy Mode**:
 
-- Navigate with arrows, `PageUp`/`PageDown`, or vi keys (`j`/`k`/`Ctrl+U`/`Ctrl+D`).
-- Search forward with `/` or backward with `?` (e.g., `?Traceback`), then jump with `n` / `N`.
-- Start selection with `v` (vi mode), yank with `y` or {{< kbd "Enter" >}}, and paste with {{< kbd "Ctrl+B" >}} {{< kbd "]" >}}.
-- Enabling `set -g set-clipboard on` lets modern terminals (iTerm2, Ghostty, WezTerm, Alacritty, Kitty, Windows Terminal) sync yanked text directly into your local clipboard over **OSC 52** even across SSH.
+- With vi keys enabled below, I scroll using `j` / `k` / `Ctrl+U` / `Ctrl+D`.
+- Pressing `?` searches backward (e.g., `?Traceback` or `?OOM`), and `n` / `N` hops between matches.
+- `v` starts a selection, `y` or {{< kbd "Enter" >}} yanks and exits, and {{< kbd "Ctrl+B" >}} {{< kbd "]" >}} pastes.
+- With `set -g set-clipboard on`, modern terminals (Ghostty, iTerm2, WezTerm, Alacritty, Windows Terminal) sync yanked text straight into my local clipboard via **OSC 52** over SSH without X11 forwarding.
 
-### 4.3 Synchronize Panes Across Machines
+### Broadcasting Commands Across Panes
 
-Need to run identical diagnostics across multiple servers at once? Open them in panes inside one window and toggle broadcast input from tmux's command prompt ({{< kbd "Ctrl+B" >}} {{< kbd ":" >}}):
+When I need to run the same inspection command across multiple nodes or containers, I split them into panes in one window and run from tmux's prompt ({{< kbd "Ctrl+B" >}} {{< kbd ":" >}}):
 
 ```text
 :setw synchronize-panes on
-# Remember to disable immediately afterwards:
+# Always turn it off immediately afterwards:
 :setw synchronize-panes off
 ```
 
-### 4.4 Pull a Pane Back Into Your Current Window
+### Pulling a Pane Back for Side-by-Side Comparison
 
-Just as {{< kbd "Ctrl+B" >}} {{< kbd "!" >}} breaks a pane out into a new window, `join-pane` brings another window's pane back for side-by-side comparison:
+Just as {{< kbd "Ctrl+B" >}} {{< kbd "!" >}} pops a pane into its own window, `join-pane` pulls one back into the current view:
 
 ```text
 :join-pane -h -s :2.1
 ```
 
-### 4.5 Nested tmux Sessions
+### Handling Nested tmux
 
-When running tmux locally and attaching to another tmux over SSH, press the prefix **twice** ({{< kbd "Ctrl+B" >}} {{< kbd "Ctrl+B" >}}) to forward the prefix to the inner session—or assign a different prefix locally (such as `Ctrl+A`) while leaving remote servers on `Ctrl+B`.
+Sometimes I am already inside a local tmux session and SSH into a remote server running another tmux. Hitting {{< kbd "Ctrl+B" >}} twice sends the prefix through to the inner session—or I map my local prefix to `Ctrl+A` while leaving remote servers on the default `Ctrl+B`.
 
-### 4.6 Scripted Workspace Bootstrap
+### Scripting Fixed Layouts
 
-Launch a reproducible multi-pane workspace with a tiny shell script:
+For workspaces I open repeatedly, a tiny shell script beats splitting panes by hand:
 
 ```bash {title="dev-layout.sh"}
 #!/usr/bin/env bash
@@ -153,9 +155,9 @@ fi
 tmux attach -t "$SESSION"
 ```
 
-## 5. A Ready-to-Use `~/.tmux.conf`
+## My `~/.tmux.conf`
 
-Drop this zero-dependency configuration into `~/.tmux.conf` for mouse support, intuitive splits preserving the current directory, 1-based indexing, zero Escape lag for Vim/Neovim, true color, and OSC 52 clipboard sync:
+The defaults feel a bit stiff—no mouse support, awkward split keys, new panes ignoring the working directory, and Escape lag in Vim. Here is the zero-dependency config I copy onto every new box:
 
 ```tmux {title="~/.tmux.conf"}
 # Core UX
@@ -171,7 +173,7 @@ set -g base-index 1
 setw -g pane-base-index 1
 set -g renumber-windows on
 
-# Intuitive splits & new windows in current directory
+# Intuitive splits & new windows keeping the current directory
 bind | split-window -h -c "#{pane_current_path}"
 bind - split-window -v -c "#{pane_current_path}"
 bind c new-window -c "#{pane_current_path}"
@@ -201,21 +203,21 @@ set -g status-left-length 30
 set -g status-right "#H | %m-%d %H:%M"
 ```
 
-Apply it live without closing running sessions:
+Reload live without killing running sessions:
 
 ```bash
 tmux source-file ~/.tmux.conf
 ```
 
-## 6. Plugins with TPM & Reboot Persistence
+## TPM Plugins & Reboot Persistence
 
-Install **TPM (Tmux Plugin Manager)** to persist layouts across machine reboots:
+On dev machines that occasionally reboot, I add **TPM (Tmux Plugin Manager)** so my pane layouts and directories come back automatically:
 
 ```bash
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
-Append to the end of `~/.tmux.conf`, reload, and press {{< kbd "Ctrl+B" >}} + {{< kbd "I" >}} (`Shift+i`) to install:
+Append to `~/.tmux.conf`, reload, and press {{< kbd "Ctrl+B" >}} + {{< kbd "I" >}} (`Shift+i`):
 
 ```tmux {title="~/.tmux.conf (append)"}
 set -g @plugin 'tmux-plugins/tpm'
@@ -229,9 +231,9 @@ set -g @continuum-restore 'on'
 run '~/.tmux/plugins/tpm/tpm'
 ```
 
-> [!WARNING] Reboot Persistence Scope
+> [!WARNING] What Persistence Does Not Cover
 >
-> `tmux-resurrect` and `tmux-continuum` restore sessions, pane layouts, and working directories, not in-memory state of interrupted GPU training or build processes—keep using checkpoints for long-running jobs.
+> `tmux-resurrect` and `tmux-continuum` restore sessions, pane layouts, and directories—not the in-memory state of interrupted GPU jobs. Long runs still need proper checkpoints.
 
 ## References
 

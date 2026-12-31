@@ -21,16 +21,20 @@ This repository hosts **MaximeHu's bilingual personal & technical blog** deploye
    `Linux`, `工具配置`, `编程`, `C++`, `深度学习`, `科研写作`, `博客`, `硬件装机`, `机械键盘`, `软路由与NAS`, `Mac`, `读书笔记`, `影评`, `哲学与社科`, `随笔思考`, `摄影`.
 3. **Full Text Visible (No Collapsible Blocks)**:
    - **NEVER** use `{{< details >}}` collapsible blocks in post bodies. Keep full content visible and organize long posts with crisp `##` / `###` headings so the sticky left-rail TOC provides instant navigation.
-4. **Rich Post Components** (consistent with `hugo-theme-icy`):
-   - Start posts with a concise `> [!NOTE]` or `> [!TIP]` summary callout.
-   - Use Mermaid diagrams via ` ```pele ` fences, structured Markdown tables, `{{< tabs >}}`, `{{< kbd >}}`, and `{{< repo url="..." >}}` cards where helpful.
+4. **Writing Voice (First-Person Personal Notes — Always Follow)**:
+   - Write every post in a natural **first-person（「我」）conversational personal-blog voice**—娓娓道来, grounded, sincere, like genuinely jotting down personal notes, hands-on logs, or year-end reflections.
+   - **NEVER** use stiff second-person tutorial / AI-style phrasing such as 「有时你」「只要你」「当你需要」「如果你希望」「本文将带你」; instead narrate from personal usage and perspective（「平时我…」「有时候我会在…」「我自己的习惯是…」）.
+   - Keep post titles concise and human.
+5. **Rich Post Components** (consistent with `hugo-theme-icy`):
+   - For technical notes, start with a concise `> [!NOTE]` or `> [!TIP]` summary callout and use Mermaid (` ```pele `), Markdown tables, `{{< tabs >}}`, `{{< kbd >}}`, and `{{< repo url="..." >}}` cards where genuinely helpful.
+   - For personal essays, reflections, and year-end summaries (`随笔思考`), prioritize natural flowing prose and crisp headings rather than forcing tables or diagrams.
    - Ensure reference links/items under `## 参考` are separated by blank lines or formatted as bullet lists so `eastAsianLineBreaks` does not merge lines.
-5. **Unified Cover Art (`cover.webp`)**:
+6. **Unified Cover Art (`cover.webp`)**:
    - Every post in `content/posts/<slug>/` must have `images = ['cover.webp']` with a bespoke **rice-paper risograph / dry-brush charcoal + terracotta editorial illustration**:
      - Warm handmade cream rice paper background (`#F3EEE5` / `#F4EFE6`), matte charcoal sumi ink (`#282725`), muted warm grey (`#BCB6AD`), and single warm terracotta accent (`#B75133`).
      - Centered conceptual metaphor, **zero text/letters/watermarks**, 3:2 landscape (`1536x1024` or `1248x832`).
      - **Never** extract inline body screenshots/photos as the post cover image.
-6. **Content Guardrails**:
+7. **Content Guardrails**:
    - Do **not** mention 「常驻北京」/ Beijing residency or 「内生安全世界模型」 anywhere on the site.
 
 ## Local & Cloud Workflow

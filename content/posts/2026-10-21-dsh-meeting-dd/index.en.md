@@ -1,5 +1,5 @@
 +++
-title = "dsh-meeting-DD: Multi-Agent Negotiation Over DingTalk Direct Messages"
+title = "dsh-meeting-DD: DingTalk Multi-Agent Negotiation"
 date = 2026-10-21T16:00:00+08:00
 description = "Bringing decentralized multi-agent scheduling, cost-minimal conflict relaxation, and group polls into real DingTalk organizations via DingTalk Workspace CLI with zero open ports."
 categories = ["Projects", "Multi-Agent"]

@@ -1,5 +1,5 @@
 +++
-title = "dsh-meeting-DD：把多智能体冲突协商搬进钉钉单聊"
+title = "dsh-meeting-DD：钉钉多智能体协商"
 date = 2026-10-21T16:00:00+08:00
 description = "基于 DingTalk Workspace CLI 的多智能体协商 DSH 插件：无需开放端口、无需自建应用密钥，扫码即可在真实钉钉组织里排会、求最小代价让步与团建投票。"
 categories = ["项目", "Multi-Agent"]

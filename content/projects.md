@@ -25,7 +25,7 @@ toc = true
 
 ### Awesome GUI Agent Safety
 
-围绕 Web / Mobile / Desktop 环境下的 GUI Agent 安全性文献、动态评测基准、形式化验证与护栏防御的开源索引库，详见 [Awesome-GUI-Agent-Safety 介绍博客](/posts/2025-12-17-awesome-gui-agent-safety/)。
+围绕 Web / Mobile / Desktop 环境下的 GUI Agent 安全性文献、动态评测基准、形式化验证与护栏防御的开源索引库。
 
 > [!TIP]
 > 后续新增项目时，只需在 `content/projects.md` 中添加一行 `{{</* repo url="https://github.com/maximehu97/<repo>" */>}}`，构建时会自动拉取仓库描述、语言、星标与更新时间。

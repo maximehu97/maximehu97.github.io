@@ -1,5 +1,5 @@
 +++
-title = "dsh-meeting: LAN Multi-Agent Conflict Negotiation Plugin via A2A"
+title = "dsh-meeting: LAN Multi-Agent Negotiation"
 date = 2026-10-20T18:00:00+08:00
 description = "A decentralized DeepSeek Harness plugin where each person runs a personal AI assistant that negotiates schedules, weekend outings, and group tea orders over LAN A2A."
 categories = ["Projects", "Multi-Agent"]
