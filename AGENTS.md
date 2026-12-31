@@ -21,10 +21,11 @@ This repository hosts **MaximeHu's bilingual personal & technical blog** deploye
    `Linux`, `工具配置`, `编程`, `C++`, `深度学习`, `科研写作`, `博客`, `硬件装机`, `机械键盘`, `软路由与NAS`, `Mac`, `读书笔记`, `影评`, `哲学与社科`, `随笔思考`, `摄影`.
 3. **Full Text Visible (No Collapsible Blocks)**:
    - **NEVER** use `{{< details >}}` collapsible blocks in post bodies. Keep full content visible and organize long posts with crisp `##` / `###` headings so the sticky left-rail TOC provides instant navigation.
-4. **Writing Voice (First-Person Personal Notes — Always Follow)**:
-   - Write every post in a natural **first-person（「我」）conversational personal-blog voice**—娓娓道来, grounded, sincere, like genuinely jotting down personal notes, hands-on logs, or year-end reflections.
-   - **NEVER** use stiff second-person tutorial / AI-style phrasing such as 「有时你」「只要你」「当你需要」「如果你希望」「本文将带你」; instead narrate from personal usage and perspective（「平时我…」「有时候我会在…」「我自己的习惯是…」）.
-   - Keep post titles concise and human.
+4. **Writing Voice (First-Person, Cool-Headed & Understated — Always Follow)**:
+   - Write every post in a natural **first-person（「我」）** personal-blog voice: **restrained, cool-headed, concise, and wryly humorous** (in the spirit of Han Han's crisp essays—短句利落、克制留白、稳健幽默、不啰嗦).
+   - **NEVER** use stiff second-person tutorial / AI-style phrasing such as 「有时你」「只要你」「当你需要」「如果你希望」「本文将带你」.
+   - **AVOID** overly colloquial rambling, melodramatic emotional venting (e.g., 「心里还是很烦很不甘心」), awkward clichés (e.g., 「一头扎进」「盯着 loss 曲线脑子都是木的」), or corny self-labeling by job title (e.g., 「作为一名 AI 算法工程师…」).
+   - Keep post titles and paragraphs concise and sharp.
 5. **Rich Post Components** (consistent with `hugo-theme-icy`):
    - For technical notes, start with a concise `> [!NOTE]` or `> [!TIP]` summary callout and use Mermaid (` ```pele `), Markdown tables, `{{< tabs >}}`, `{{< kbd >}}`, and `{{< repo url="..." >}}` cards where genuinely helpful.
    - For personal essays, reflections, and year-end summaries (`随笔思考`), prioritize natural flowing prose and crisp headings rather than forcing tables or diagrams.
