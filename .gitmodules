@@ -1,0 +1,3 @@
+[submodule "themes/hugo-theme-icy"]
+	path = themes/hugo-theme-icy
+	url = https://github.com/DejavuMoe/hugo-theme-icy.git

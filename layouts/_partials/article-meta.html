@@ -1,0 +1,22 @@
+{{- /* Article metadata, items joined by a small middle dot (drawn in CSS). */ -}}
+{{- $article := site.Params.article | default dict }}
+{{- $date := not .Date.IsZero }}
+{{- $reading := ne $article.readingTime false }}
+{{- $words := ne $article.wordCount false }}
+{{- $views := ne .Params.analytics false }}
+{{- if or $date $reading $words $views }}
+<p class="article-meta">
+  {{- if $date }}
+  <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format (T "dateLong") }}</time>
+  {{- end }}
+  {{- if $reading }}
+  <span>{{ T "readingTime" .ReadingTime }}</span>
+  {{- end }}
+  {{- if $words }}
+  <span>{{ T "wordCount" .WordCount }}</span>
+  {{- end }}
+  {{- if $views }}
+  <span id="vercount_container_page_pv">{{ T "pageViews" }} <span id="vercount_value_page_pv">--</span></span>
+  {{- end }}
+</p>
+{{- end }}

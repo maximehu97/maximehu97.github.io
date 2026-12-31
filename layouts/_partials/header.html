@@ -1,0 +1,99 @@
+{{- $search := false }}
+{{- $menuIcon := `<svg class="icon menu-icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="menu-icon-top" d="M4 7h16"/><path class="menu-icon-mid" d="M4 12h16"/><path class="menu-icon-bottom" d="M4 17h16"/></svg>` | safeHTML }}
+{{- with site.Params.search.page }}{{ $search = site.GetPage . }}{{ end }}
+<header class="site-header">
+  <div class="header-inner">
+    {{ partial "site-brand.html" . }}
+
+    {{- with site.Menus.main }}
+    <nav class="site-nav" id="site-nav" popover aria-label="{{ T "primaryNavigation" }}">
+      <button class="icon-button menu-close" type="button" popovertarget="site-nav" popovertargetaction="hide">
+        {{- $menuIcon -}}
+        <span class="visually-hidden">{{ T "closeMenu" }}</span>
+      </button>
+      <ul class="site-menu" role="list">
+        {{- range . }}
+          {{- if and $search .Page (eq .Page $search) }}{{ continue }}{{ end }}
+          {{- $current := $.IsMenuCurrent "main" . }}
+          {{- $ancestor := $.HasMenuCurrent "main" . }}
+        <li><a href="{{ .URL }}"
+          {{- if $current }} aria-current="page"{{ else if $ancestor }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      {{- $schemes := site.Params.colorScheme.toggle }}
+      {{- if or hugo.IsMultilingual $schemes }}
+      <div class="menu-prefs">
+        {{- if hugo.IsMultilingual }}
+        <p class="menu-prefs-row" role="group" aria-label="{{ T "language" }}">
+          {{- range $i, $s := hugo.Sites }}
+            {{- $lang := .Language.Lang }}
+            {{- $locale := or .Language.Locale $lang }}
+            {{- if $i }}<span class="menu-prefs-dot" aria-hidden="true"></span>{{ end }}
+            {{- if eq $lang site.Language.Lang }}
+          <span class="menu-prefs-current" lang="{{ $locale }}" aria-current="true">{{ .Language.Label }}</span>
+            {{- else }}
+              {{- $href := .Home.RelPermalink }}
+              {{- range $.Translations }}{{ if eq .Language.Lang $lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+          <a href="{{ $href }}" hreflang="{{ $locale }}" lang="{{ $locale }}">{{ .Language.Label }}</a>
+            {{- end }}
+          {{- end }}
+        </p>
+        {{- end }}
+        {{- if $schemes }}
+        <p class="menu-prefs-row menu-prefs-scheme" role="group" aria-label="{{ T "colorSchemeLabel" }}">
+          {{- range $i, $choice := slice "light" "dark" "system" }}
+            {{- if $i }}<span class="menu-prefs-dot" aria-hidden="true"></span>{{ end }}
+          <button type="button" data-scheme-set="{{ $choice }}" aria-pressed="false">{{ T (printf "scheme_%s" $choice) }}</button>
+          {{- end }}
+        </p>
+        {{- end }}
+      </div>
+      {{- end }}
+    </nav>
+    {{- end }}
+
+    <div class="header-actions">
+      {{- if hugo.IsMultilingual }}
+        {{- $isZh := eq site.Language.Lang "zh-cn" }}
+        {{- $targetSite := index (where hugo.Sites "Language.Lang" "ne" site.Language.Lang) 0 }}
+        {{- $targetLang := $targetSite.Language.Lang }}
+        {{- $targetLocale := or $targetSite.Language.Locale $targetLang }}
+        {{- $href := $targetSite.Home.RelPermalink }}
+        {{- range $.Translations }}{{ if eq .Language.Lang $targetLang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+      <a class="lang-switch lang-pill" href="{{ $href }}" hreflang="{{ $targetLocale }}" title="{{ $targetSite.Language.Label }}" aria-label="{{ $targetSite.Language.Label }}">
+        <span class="lang-opt{{ if $isZh }} is-active{{ end }}">中</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-opt{{ if not $isZh }} is-active{{ end }}">Eng</span>
+      </a>
+      {{- end }}
+      {{- with $search }}
+      <a class="icon-button" href="{{ .RelPermalink }}" title="{{ T "search" }}" {{- if eq . $ }} aria-current="page"{{ end }}>
+        {{- partial "icon.html" "search" -}}
+        <span class="visually-hidden">{{ T "search" }}</span>
+      </a>
+      {{- end }}
+      {{- if site.Params.colorScheme.toggle }}
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle>
+        <svg class="theme-toggle-icon" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false">
+          <mask id="theme-toggle-cut">
+            <rect width="24" height="24" fill="#fff"/>
+            <circle class="theme-toggle-shade" cx="17" cy="7" r="8" fill="#000"/>
+          </mask>
+          <circle class="theme-toggle-body" cx="12" cy="12" r="8.5" fill="currentColor" mask="url(#theme-toggle-cut)"/>
+          <g class="theme-toggle-rays" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"/>
+          </g>
+        </svg>
+        <span class="visually-hidden theme-toggle-to-dark">{{ T "switchToDark" }}</span>
+        <span class="visually-hidden theme-toggle-to-light">{{ T "switchToLight" }}</span>
+      </button>
+      {{- end }}
+      {{- if site.Menus.main }}
+      <button class="icon-button menu-toggle" type="button" popovertarget="site-nav">
+        {{- $menuIcon -}}
+        <span class="visually-hidden">{{ T "menu" }}</span>
+      </button>
+      {{- end }}
+    </div>
+  </div>
+</header>

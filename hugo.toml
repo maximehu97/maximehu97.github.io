@@ -1,0 +1,206 @@
+baseURL = 'https://maximehu97.github.io/'
+title = "MaximeHu's Blog"
+theme = 'hugo-theme-icy'
+
+defaultContentLanguage = 'zh-cn'
+mainSections = ['posts']
+capitalizeListTitles = false
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+ignoreLogs = ['icy-remote-fetch']
+
+[caches]
+  [caches.getresource]
+    maxAge = '24h'
+
+[markup]
+  [markup.goldmark.parser]
+    # Icy 主题必需：使独立图片渲染为 <figure>
+    wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.parser.attribute]
+      block = true
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.goldmark.extensions.cjk]
+    enable = true
+    eastAsianLineBreaks = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[languages]
+  [languages.zh-cn]
+    locale = 'zh-CN'
+    label = '简体中文'
+    weight = 1
+    title = "MaximeHu's Blog"
+    [languages.zh-cn.params]
+      description = 'MaximeHu 的个人博客：技术笔记、开源项目、研究随笔与生活记录。'
+      languageShort = '中'
+      [languages.zh-cn.params.author]
+        name = 'MaximeHu'
+        avatar = 'avatar.png'
+        bio = '不积跬步，无以至千里。'
+      [languages.zh-cn.params.article.copyright]
+        license = 'CC BY-NC-SA 4.0'
+        url = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans'
+        note = '欢迎交流与引用技术内容，转载时请注明出处并遵循许可协议。'
+
+  [languages.en]
+    locale = 'en'
+    label = 'English'
+    weight = 2
+    title = "MaximeHu's Blog"
+    [languages.en.params]
+      description = 'MaximeHu — Blog, open-source projects, technical notes, and reflections.'
+      languageShort = 'EN'
+      [languages.en.params.author]
+        name = 'MaximeHu'
+        avatar = 'avatar.png'
+        bio = 'A thousand-mile journey begins with a single step. · Agentic World Models & Multi-Agent Systems.'
+      [languages.en.params.article.copyright]
+        license = 'CC BY-NC-SA 4.0'
+        url = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+        note = 'When reposting or citing technical content, please credit the source and follow the license.'
+
+[languages.zh-cn.menus]
+  [[languages.zh-cn.menus.main]]
+    name = '博客'
+    pageRef = '/posts'
+    weight = 10
+  [[languages.zh-cn.menus.main]]
+    name = '项目'
+    pageRef = '/projects'
+    weight = 20
+  [[languages.zh-cn.menus.main]]
+    name = '标签'
+    pageRef = '/tags'
+    weight = 30
+  [[languages.zh-cn.menus.main]]
+    name = '关于'
+    pageRef = '/about'
+    weight = 40
+
+  [[languages.zh-cn.menus.footer]]
+    name = 'Projects'
+    pageRef = '/projects'
+    weight = 10
+  [[languages.zh-cn.menus.footer]]
+    name = 'Now'
+    pageRef = '/now'
+    weight = 20
+  [[languages.zh-cn.menus.footer]]
+    name = 'Changelog'
+    pageRef = '/changelog'
+    weight = 30
+  [[languages.zh-cn.menus.footer]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 40
+
+[languages.en.menus]
+  [[languages.en.menus.main]]
+    name = 'Blog'
+    pageRef = '/posts'
+    weight = 10
+  [[languages.en.menus.main]]
+    name = 'Projects'
+    pageRef = '/projects'
+    weight = 20
+  [[languages.en.menus.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 30
+  [[languages.en.menus.main]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 40
+
+  [[languages.en.menus.footer]]
+    name = 'Projects'
+    pageRef = '/projects'
+    weight = 10
+  [[languages.en.menus.footer]]
+    name = 'Now'
+    pageRef = '/now'
+    weight = 20
+  [[languages.en.menus.footer]]
+    name = 'Changelog'
+    pageRef = '/changelog'
+    weight = 30
+  [[languages.en.menus.footer]]
+    name = 'About'
+    pageRef = '/about'
+    weight = 40
+
+[params]
+  [params.author]
+    name = 'MaximeHu'
+    avatar = 'avatar.png'
+
+  [[params.social]]
+    name = 'github'
+    title = 'GitHub'
+    url = 'https://github.com/maximehu97'
+  [[params.social]]
+    name = 'rss'
+    title = 'RSS'
+    url = '/index.xml'
+
+  [params.home]
+    intro = true
+    recentCount = 10
+
+  [params.list]
+    groupByYear = true
+    paginate = false
+
+  [params.style]
+    # 与 blog.dejavu.moe 一致的暖赤陶强调色（暗色背景默认为 Eigengrau #16161d）
+    accent = '#b75133'
+
+  [params.fonts]
+    sans = '"Inter", system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", sans-serif'
+    mono = '"JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace'
+    stylesheets = [
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap',
+    ]
+
+  [params.colorScheme]
+    toggle = true
+
+  [params.brand]
+    icon = 'brand/icon.png'
+
+  [params.search]
+    page = '/search'
+    maxResults = 20
+
+  [params.article]
+    toc = true
+    tocMinHeadings = 2
+    tocMaxLevel = 3
+    readingTime = true
+    wordCount = true
+    imageViewer = true
+
+  [params.repo]
+    userAgent = 'maximehu97-homepage'
+
+  [params.rss]
+    fullText = true
+
+  [params.footer]
+    copyright = true
+    since = 2019
+    poweredBy = true
+
+  # 本地预览时可在文章 URL 后加 #wechat 复制带样式的公众号排版
+  [params.wechat]
+    enable = true
+    baseURL = 'https://maximehu97.github.io/'

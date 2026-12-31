@@ -1,0 +1,14 @@
+{{- /* Custom stylesheet (wordmark, 中/Eng switcher, upgraded syntax highlighting & overall polish) */ -}}
+{{- with resources.Get "css/custom.css" }}
+  {{- if hugo.IsProduction }}
+    {{- with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+    {{- end }}
+  {{- else }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+{{- end }}
+{{- /* Visitor & page view counter powered by Vercount */ -}}
+{{- if ne .Params.analytics false }}
+<script defer src="https://events.vercount.one/js"></script>
+{{- end }}

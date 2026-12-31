@@ -1,0 +1,365 @@
+/* ==========================================================================
+   MaximeHu's Blog — Custom Wordmark, Language Pill, Syntax & Visual Polish
+   ========================================================================== */
+
+/* 1. Handwritten Maxime Hu Wordmark (auto-adapts to light/dark & accent hover) */
+.site-name.has-wordmark {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.25rem;
+  color: var(--color-heading);
+  transition: color 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-wordmark-mask {
+  display: block;
+  inline-size: 9.6rem;
+  block-size: 1.66rem;
+  background-color: currentColor;
+  -webkit-mask-image: url("/brand/wordmark.png");
+  mask-image: url("/brand/wordmark.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  transition: background-color 220ms ease;
+}
+
+@media (hover: hover) {
+  .site-name.has-wordmark:hover {
+    color: var(--color-accent);
+  }
+}
+
+/* 2. Header Language Switcher: 中 / Eng pill (replaces globe icon) */
+.header-actions > .lang-switch.lang-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.22rem;
+  block-size: 2rem;
+  padding-inline: 0.6rem;
+  margin-inline-end: 0.25rem;
+  border: 1px solid color-mix(in oklch, var(--color-rule) 90%, transparent);
+  border-radius: var(--radius-full);
+  background: color-mix(in oklch, var(--color-surface) 75%, transparent);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.lang-pill .lang-opt {
+  transition: color 180ms ease;
+}
+
+.lang-pill .lang-opt.is-active {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.lang-pill .lang-sep {
+  opacity: 0.4;
+  font-weight: 400;
+}
+
+@media (hover: hover) {
+  .header-actions > .lang-switch.lang-pill:hover {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+  .header-actions > .lang-switch.lang-pill:hover .lang-opt.is-active {
+    color: var(--color-accent-ink);
+  }
+}
+
+@media (max-width: 35.99rem) {
+  .header-actions > .lang-switch.lang-pill {
+    display: none !important;
+  }
+}
+
+/* 3. Upgraded Code Blocks & Vibrant Editorial Syntax Highlighting
+      Light: Catppuccin Latte inspired | Dark: Catppuccin Mocha / One Dark Pro */
+.code-block {
+  margin-block: 1.5rem;
+  border: 1px solid light-dark(oklch(90% 0.006 60), oklch(30% 0.018 280));
+  border-radius: 0.75rem;
+  background-color: light-dark(#faf8f5, #1b1d28);
+  box-shadow:
+    0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.25)),
+    0 8px 24px -12px light-dark(rgb(28 25 23 / 0.08), rgb(0 0 0 / 0.45));
+  overflow: hidden;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 2.35rem;
+  padding-inline: 1rem 0.45rem;
+  background: light-dark(#f2efe9, #151722);
+  border-block-end: 1px solid light-dark(oklch(90% 0.006 60), oklch(27% 0.016 280));
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle macOS-style three dots before the code label */
+.code-header::before {
+  content: "";
+  flex: none;
+  inline-size: 0.58rem;
+  block-size: 0.58rem;
+  border-radius: 50%;
+  background: light-dark(#e06c75, #f38ba8);
+  box-shadow:
+    0.95rem 0 0 light-dark(#e5c07b, #f9e2af),
+    1.9rem 0 0 light-dark(#98c379, #a6e3a1);
+  margin-inline-end: 2.1rem;
+  opacity: 0.72;
+  transition: opacity 200ms ease;
+}
+
+.code-block:hover .code-header::before {
+  opacity: 1;
+}
+
+.code-label {
+  color: light-dark(#6c6a66, #9399b2);
+  font-weight: 500;
+}
+
+.code-title {
+  color: light-dark(#3b3834, #cdd6f4);
+  font-weight: 600;
+}
+
+.highlight {
+  --syntax-comment:  light-dark(#8c8fa1, #7f849c);
+  --syntax-keyword:  light-dark(#8839ef, #cba6f7);
+  --syntax-string:   light-dark(#2a7b4f, #a6e3a1);
+  --syntax-number:   light-dark(#d95f18, #fab387);
+  --syntax-function: light-dark(#1e66f5, #89b4fa);
+  --syntax-type:     light-dark(#179299, #94e2d5);
+  --syntax-tag:      light-dark(#d20f39, #f38ba8);
+  --syntax-attr:     light-dark(#df8e1d, #f9e2af);
+  --syntax-operator: light-dark(#04a5e5, #89dceb);
+
+  background-color: light-dark(#faf8f5, #1b1d28);
+  color: light-dark(#383a42, #cdd6f4);
+}
+
+.highlight pre,
+.code-block > pre {
+  padding: 1.05rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.highlight :is(.o, .p) {
+  color: var(--syntax-operator);
+}
+
+.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .ow) {
+  font-weight: 500;
+}
+
+.highlight .hl {
+  background-color: light-dark(
+    color-mix(in oklch, var(--color-accent) 10%, transparent),
+    color-mix(in oklch, var(--color-accent) 18%, transparent)
+  );
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+/* Inline code pill */
+.prose :not(pre) > code {
+  padding: 0.14em 0.42em;
+  border-radius: 0.35rem;
+  border: 1px solid light-dark(oklch(90% 0.01 40), oklch(31% 0.016 280));
+  background: light-dark(
+    color-mix(in oklch, var(--color-accent) 6%, #f8f6f2),
+    color-mix(in oklch, var(--color-accent) 10%, #222431)
+  );
+  color: light-dark(oklch(42% 0.11 35), oklch(82% 0.08 45));
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 450;
+}
+
+/* 4. Overall Editorial Visual Polish */
+/* Sticky glass header */
+.site-header {
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  background-color: light-dark(rgb(255 255 255 / 0.84), rgb(22 22 29 / 0.82));
+  border-block-end: 1px solid color-mix(in oklch, var(--color-rule) 65%, transparent);
+}
+
+/* Author intro hero */
+.author-intro {
+  padding-block-end: var(--space-5);
+  border-block-end: 1px solid color-mix(in oklch, var(--color-rule) 75%, transparent);
+}
+
+.author-avatar {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--color-bg),
+    0 0 0 3.5px color-mix(in oklch, var(--color-accent) 32%, var(--color-rule)),
+    0 6px 18px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.35));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+@media (hover: hover) {
+  .author-avatar:hover {
+    transform: scale(1.04);
+    box-shadow:
+      0 0 0 2px var(--color-bg),
+      0 0 0 3.5px var(--color-accent),
+      0 8px 22px light-dark(rgb(183 81 51 / 0.18), rgb(0 0 0 / 0.45));
+  }
+}
+
+.author-bio {
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+}
+
+/* Entry list refined hover */
+.entry {
+  border-radius: var(--radius-m);
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem;
+  transition: background-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .entry:hover {
+    background-color: color-mix(in oklch, var(--color-accent) 5.5%, transparent);
+  }
+  .entry:hover .entry-title a {
+    color: var(--color-accent);
+  }
+}
+
+.entry-date {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Repo cards subtle elevation & hover lift */
+.repo-card {
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px -4px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.35));
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .repo-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent-line);
+    box-shadow: 0 10px 24px -12px light-dark(rgb(183 81 51 / 0.2), rgb(0 0 0 / 0.55));
+  }
+}
+
+/* Blockquotes with warm terracotta accent */
+.prose blockquote {
+  border-inline-start: 3px solid var(--color-accent);
+  background: color-mix(in oklch, var(--color-accent) 4.5%, var(--color-surface));
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  padding: 0.85rem 1.2rem;
+}
+
+/* Footer stats subtle styling */
+.footer-stats {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. Left-aligned Table of Contents (TOC) with larger, clearer typography */
+@supports selector(:popover-open) {
+  @container page (inline-size >= 75rem) {
+    .toc-rail {
+      grid-column: full-start / content-start;
+      justify-self: end;
+      margin-inline-start: 0;
+      margin-inline-end: var(--aside-gap);
+      inline-size: min(14.5rem, 100% - var(--aside-gap) - var(--gutter));
+      inset-block-start: 5.5rem;
+    }
+  }
+}
+
+.toc-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.toc-list {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.toc-list .toc-list {
+  font-size: 0.89rem;
+}
+
+/* 6. Quick-index clickable tag pills in /posts/ entry list */
+.entry-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+}
+
+.entry-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.entry-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.48rem;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in oklch, var(--color-rule) 85%, transparent);
+  background: color-mix(in oklch, var(--color-surface) 80%, transparent);
+  color: var(--color-text-muted);
+  font-size: 0.74rem;
+  font-weight: 450;
+  line-height: 1.45;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+@media (hover: hover) {
+  .entry-tag:hover {
+    border-color: var(--color-accent-line);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink) !important;
+  }
+}

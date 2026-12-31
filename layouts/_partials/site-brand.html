@@ -1,0 +1,6 @@
+{{- /* Site wordmark in the header: renders the user's custom handwritten Maxime Hu logo
+     via CSS mask-image so it automatically adapts to light/dark themes and accent hover. */ -}}
+<a class="site-name has-wordmark" href="{{ site.Home.RelPermalink }}" {{- if .IsHome }} aria-current="page"{{ end }}>
+  <span class="site-wordmark-mask" aria-hidden="true"></span>
+  <span class="visually-hidden">{{ site.Title }}</span>
+</a>

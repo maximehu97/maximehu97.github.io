@@ -1,0 +1,39 @@
+{{- $footer := site.Params.footer | default dict }}
+<footer class="site-footer">
+  {{- with site.Menus.footer }}
+  <nav class="footer-nav" aria-label="{{ T "footerNavigation" }}">
+    <ul role="list">
+      {{- range . }}
+      <li><a href="{{ .URL }}" {{- if $.IsMenuCurrent "footer" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+  <div class="footer-colophon">
+    {{- if ne $footer.copyright false }}
+    <p class="footer-copyright">© {{ partialCached "func/copyright-years.html" . }} {{ site.Params.author.name | default site.Title }}</p>
+    {{- end }}
+    <p class="footer-stats">
+      <span id="vercount_container_site_pv">{{ T "siteViews" }} <span id="vercount_value_site_pv">--</span></span>
+      ·
+      <span id="vercount_container_site_uv">{{ T "siteVisitors" }} <span id="vercount_value_site_uv">--</span></span>
+    </p>
+    {{- if ne $footer.poweredBy false }}
+    <p class="footer-powered">{{ T "poweredBy" (dict "Hugo" `<a href="https://gohugo.io/" rel="external">Hugo</a>` "Theme" `<a href="https://github.com/DejavuMoe/hugo-theme-icy" rel="external">Icy</a>`) | safeHTML }}</p>
+    {{- end }}
+    {{- with $footer.credit }}
+      {{- if and .name .url }}
+    <p class="footer-credit">
+      {{- with .prefix }}<span>{{ . }}</span>{{ end -}}
+      <a href="{{ .url }}" rel="external">
+        {{- with .icon }}{{ partial "icon.html" (dict "name" . "label" $footer.credit.name "class" "footer-credit-logo") }}{{ else }}{{ .name }}{{ end -}}
+      </a>
+      {{- with .suffix }}<span>{{ . }}</span>{{ end -}}
+    </p>
+      {{- end }}
+    {{- end }}
+  </div>
+  {{- with $footer.text }}
+  <p class="footer-text">{{ . | markdownify }}</p>
+  {{- end }}
+</footer>
