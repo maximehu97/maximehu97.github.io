@@ -17,8 +17,8 @@ This repository hosts **MaximeHu's bilingual personal & technical blog** deploye
 ## Editorial & Visual Conventions (Always Follow)
 
 1. **Naming**: The main post section is named **「博客」** (English: **Blog**), not 「报告」.
-2. **Tags (Strictly 2 per post)**: Pick exactly **2** tags from the streamlined 16-tag taxonomy for Chinese posts:
-   `Linux`, `工具配置`, `编程`, `C++`, `深度学习`, `科研写作`, `博客`, `硬件装机`, `机械键盘`, `软路由与NAS`, `Mac`, `读书笔记`, `影评`, `哲学与社科`, `随笔思考`, `摄影`.
+2. **Tags (Strictly 2 per post)**: Pick exactly **2** tags from the streamlined tag taxonomy for Chinese posts:
+   `Linux`, `工具配置`, `编程`, `C++`, `深度学习`, `科研写作`, `博客`, `硬件装机`, `机械键盘`, `软路由与NAS`, `Mac`, `读书笔记`, `影评`, `哲学与社科`, `随笔思考`, `生活`, `摄影`.
 3. **Full Text Visible (No Collapsible Blocks)**:
    - **NEVER** use `{{< details >}}` collapsible blocks in post bodies. Keep full content visible and organize long posts with crisp `##` / `###` headings so the sticky left-rail TOC provides instant navigation.
 4. **Writing Voice (First-Person, Cool-Headed & Understated — Always Follow)**:

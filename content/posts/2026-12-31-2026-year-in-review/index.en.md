@@ -1,9 +1,9 @@
 +++
 title = "2026 Has Passed, and I Miss It"
 date = 2026-12-31T23:30:00+08:00
-description = "Notes from the end of 2026: welcoming a daughter, driving an Aito M7, a 3.5% portfolio return, cycling through the big three AI models, and living through a surreal year."
+description = "Notes from the end of 2026: welcoming a daughter, picking the 2026 Aito M7 EREV, a 3.5% portfolio return, cycling through the big three AI models, and living through a surreal year."
 categories = ["Life", "Year in Review"]
-tags = ["Reflections", "Deep Learning"]
+tags = ["Reflections", "Life"]
 images = ['cover.webp']
 +++
 
@@ -13,7 +13,7 @@ On the last day of 2026, it feels right to write something down. Year-end essays
 
 Our daughter arrived this year. It brought genuine delight, a sudden surge of busyness, and a much heavier sense of responsibility. Time got sliced into much smaller pieces: I barely touched video games all year, and uninterrupted weekends to myself became rare. Growing into a new stage of life usually works like that—handing over a chunk of personal freedom in exchange for a steadier, heavier kind of anchor.
 
-With a bigger household, we bought an **Aito M7**. I weighed plenty of options beforehand, yet the thing that won me over most turned out to be its assisted driving. Even in messy traffic, it stays calmer and steadier than most drivers. A good car with dependable driving assistance might be the lowest-friction upgrade an adult can buy on the road.
+We also bought a new car this year with a budget around 300,000 RMB. I looked through the Mercedes GLC, Audi A6, Tesla, Xiaomi YU7, Li i8, and Volvo S90 before settling on the 2026 Aito M7 EREV. I am not particularly fond of driving; what mattered was commuting, safety, and comfortable family travel. Side by side, Huawei's assisted driving really sits in a tier of its own, and everything else a family car needs was already there—so the decision was straightforward.
 
 Investing was less flattering. My fund portfolio finished the year up **3.5%**, a blunt drop from roughly **9%** the year before. Right now my allocation sits near **4 : 3 : 2 : 1** across **bonds, low-volatility high-dividend equities, US equities, and gold**. On the US side I hold Nasdaq-100 and S&P 500 funds; I meant to build a larger position, only to spend the whole year trickling money past tight subscription caps without ever reaching my target weight. Still, a defensive base kept volatility in check. Thin returns beat paying tuition to a chaotic market.
 
@@ -47,4 +47,4 @@ Bad news and small miracles sharing the same timeline became the defining textur
 
 2027 probably will not be any easier, yet life keeps moving forward anyway. This year held surprises, regrets, an imperfect third place, and a serviceable 3.5%. None of it was spotless, and all of it felt real.
 
-All in all, 2026 has passed, and I miss it.
+2026 has passed, and I miss it.
